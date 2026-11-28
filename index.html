@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poolitics: a searchable record of what politicians said</title>
+<meta name="description" content="Poolitics keeps a searchable, sourced record of politicians' public contradictions, side by side.">
+<style>
+  :root {
+    --bg: #f7f6f3; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
+    --accent: #2f5d8a; --accent-soft: #e8eef5; --then: #8a5a2f; --now: #2f6b4a; --warn: #9a6a00; --warn-soft: #fff6dd;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  a { color: var(--accent); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+  .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+  .logo span { color: var(--accent); }
+  .tagline { color: var(--muted); font-size: 0.95rem; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; border: 0; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .search { margin: 28px 0 8px; }
+  .search input { width: 100%; font-size: 1.15rem; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .search input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 6px 2px 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: inherit; transition: box-shadow .15s; }
+  .pcard:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+  .avatar.big { width: 110px; height: 110px; font-size: 2rem; }
+  .pname { font-weight: 700; }
+  .pmeta { color: var(--muted); font-size: 0.88rem; }
+  .profile { display: flex; gap: 22px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 26px 0 18px; flex-wrap: wrap; }
+  .profile h1 { margin: 0 0 4px; font-size: 1.8rem; }
+  .crumb { margin-top: 22px; font-size: 0.92rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 24px; }
+  .tag { display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.95rem; }
+  .tag:hover, .tag.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tag .count { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 0 8px; font-size: 0.8rem; }
+  .tag.active .count, .tag:hover .count { background: rgba(255,255,255,.25); color: #fff; }
+  .tagdesc { color: var(--muted); margin: -12px 0 20px; font-size: 0.93rem; }
+  .pair { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 22px; }
+  .pair-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .pair-title { font-weight: 700; }
+  .gap { color: var(--muted); font-size: 0.9rem; }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sides.single { grid-template-columns: 1fr; }
+  @media (max-width: 720px) { .sides { grid-template-columns: 1fr; } }
+  .clip { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .clip-label { padding: 6px 12px; font-weight: 700; font-size: 0.8rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+  .clip-label.then { background: var(--then); }
+  .clip-label.now { background: var(--now); }
+  .clip-label.solo { background: var(--accent); }
+  .embed { position: relative; padding-top: 56.25%; background: #000; }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .srccard { display: block; padding: 18px 14px; background: var(--accent-soft); text-decoration: none; color: var(--accent); font-weight: 600; word-break: break-word; }
+  .srccard small { display: block; color: var(--muted); font-weight: 400; }
+  .clip-body { padding: 12px 14px 14px; }
+  .date { font-weight: 700; }
+  .summary { margin: 6px 0 8px; }
+  .src { font-size: 0.88rem; color: var(--muted); }
+  .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--warn-soft); color: var(--warn); border: 1px solid #f0d58a; vertical-align: middle; }
+  .notice { background: var(--warn-soft); border: 1px solid #f0d58a; color: #5c4300; border-radius: 10px; padding: 10px 14px; margin-top: 18px; font-size: 0.92rem; }
+  .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+  .rules { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin: 34px 0; }
+  .rules h2 { margin-top: 0; font-size: 1.1rem; }
+  .rules dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  .rules dt { font-weight: 700; }
+  .rules dd { margin: 0; color: var(--muted); }
+  footer { color: var(--muted); font-size: 0.88rem; padding: 26px 0 40px; border-top: 1px solid var(--line); margin-top: 30px; }
+</style>
+</head>
+<body>
+<!--
+  =====================================================================
+  POOLITICS SETTINGS: the only part you ever need to edit in this file.
+  =====================================================================
+  SHEET_URL:  your Google Sheet link (either the normal link from the
+              address bar, or the "Publish to web" CSV link).
+              Leave it as "" to show the built-in sample entries.
+  FORM_URL:   the link to your Google Form for suggesting clips.
+-->
+<script>
+  const SHEET_URL = "https://docs.google.com/spreadsheets/d/1c6FUFDYOV6vQJ1mKlvjKr6GXT9YCwy2YHWkzIFEukRA/edit";
+  const FORM_URL  = "";
+
+  // Tags you allow, with a plain explanation shown to visitors.
+  const TAG_INFO = {
+    "Flip-flop": "Took one public position, then later took the opposite one.",
+    "Said X, voted Y": "Said one thing in public, then voted the other way.",
+    "Contradicted own statement": "A later statement contradicts an earlier one by the same person.",
+    "Conflict of interest": "Acted on a matter where they had a documented personal or financial stake."
+  };
+</script>
+
+<header>
+  <div class="wrap top">
+    <div>
+      <a class="logo" href="#/">Pool<span>itics</span></a>
+      <div class="tagline">What they said then. What they say now. With sources.</div>
+    </div>
+    <a class="btn" id="suggestBtn" href="#" target="_blank" rel="noopener">Suggest a clip</a>
+  </div>
+</header>
+
+<main class="wrap" id="app"><p class="empty">Loading…</p></main>
+
+<div class="wrap">
+  <section class="rules">
+    <h2>House rules</h2>
+    <p style="margin-top:0">Every entry links to its original source. The same rules apply to every party. Tags describe what the record shows, never a judgement of character.</p>
+    <dl id="tagList"></dl>
+  </section>
+  <footer>
+    Poolitics is an independent, curated archive. Spotted an error? Use <a id="suggestLink" href="#" target="_blank" rel="noopener">the suggestion form</a> and it will be checked against the source.
+  </footer>
+</div>
+
+<script id="sample-data" type="text/csv">politician,party,role,photo_url,tag,pair_id,date,summary,link,source,sample
+Lindsey Graham,Republican,U.S. Senator (South Carolina),,Contradicted own statement,graham-scotus,2016-03-10,"Said that if a Supreme Court vacancy opened in the last year of a Republican president's first term, the next president should fill it: ""use my words against me.""",https://www.youtube.com/watch?v=kw8SSQHQitg,Senate Judiciary Committee hearing (video clip),yes
+Lindsey Graham,Republican,U.S. Senator (South Carolina),,Contradicted own statement,graham-scotus,2020-09-19,"After Justice Ginsburg's death in an election year, said he would support moving forward to fill the seat before the election.",https://www.npr.org/sections/death-of-ruth-bader-ginsburg/2020/09/19/914774433/use-my-words-against-me-lindsey-graham-s-shifting-position-on-court-vacancies,NPR,yes
+Barack Obama,Democratic,44th U.S. President,,Flip-flop,obama-marriage,2008-08-16,"At the Saddleback Church forum, said he believed marriage is the union of a man and a woman.",https://www.politifact.com/factchecks/2012/may/11/barack-obama/president-barack-obamas-shift-gay-marriage,PolitiFact,yes
+Barack Obama,Democratic,44th U.S. President,,Flip-flop,obama-marriage,2012-05-09,"In an ABC News interview, said same-sex couples should be able to get married.",https://obamawhitehouse.archives.gov/blog/2012/05/09/president-obama-supports-same-sex-marriage,White House archive,yes
+Hillary Clinton,Democratic,Former U.S. Secretary of State,,Flip-flop,clinton-tpp,2012-11-15,"As Secretary of State, said the Trans-Pacific Partnership trade deal ""sets the gold standard in trade agreements.""",https://www.pbs.org/newshour/politics/clintons-quotes-favoring-pacific-trade-pact-now-opposes,PBS NewsHour,yes
+Hillary Clinton,Democratic,Former U.S. Secretary of State,,Flip-flop,clinton-tpp,2015-10-07,"As a presidential candidate, said she did not support the Trans-Pacific Partnership as negotiated.",https://www.politifact.com/factchecks/2015/oct/08/hillary-clinton/hillary-clinton-now-opposes-trans-pacific-partners/,PolitiFact,yes
+Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement,trump-iraq,2002-09-11,"Asked by Howard Stern whether he supported invading Iraq, answered ""Yeah, I guess so.""",https://www.factcheck.org/2016/02/donald-trump-and-the-iraq-war,FactCheck.org,yes
+Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement,trump-iraq,2016-09-26,"In the first 2016 presidential debate, repeated that he had opposed the Iraq war before it began.",https://www.politifact.com/factchecks/2016/sep/27/donald-trump/donald-trump-claims-again-he-was-against-war-iraq,PolitiFact,yes
+</script>
+
+<script>
+(function () {
+  const app = document.getElementById("app");
+  let PEOPLE = [];   // [{name, slug, party, role, photo, clips:[...]}]
+  let usingSamples = false;
+  let loadError = "";
+
+  // ---------- helpers ----------
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const slug = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const initials = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+  const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
+
+  // Minimal CSV parser that handles quotes, commas and line breaks inside cells.
+  function parseCSV(text) {
+    const rows = []; let row = []; let cell = ""; let q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += c;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    if (!rows.length) return [];
+    const head = rows[0].map(h => h.trim().toLowerCase().replace(/\s+/g, "_"));
+    return rows.slice(1)
+      .filter(r => r.some(v => v.trim() !== ""))
+      .map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+  }
+
+  function parseDate(s) {
+    s = String(s || "").trim();
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); // US style from Google Sheets
+    if (m) return new Date(+m[3], +m[1] - 1, +m[2]);
+    const d = new Date(s);
+    return isNaN(d) ? null : d;
+  }
+  const fmtDate = (d, raw) => d ? d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : esc(raw || "Date unknown");
+
+  function yearsBetween(a, b) {
+    if (!a || !b) return "";
+    const months = Math.round((b - a) / (1000 * 60 * 60 * 24 * 30.44));
+    if (months < 1) return "less than a month apart";
+    if (months < 12) return months + (months === 1 ? " month" : " months") + " apart";
+    const y = Math.round(months / 12 * 10) / 10;
+    return y + (y === 1 ? " year" : " years") + " apart";
+  }
+
+  // Turn a YouTube link (with optional ?t= timestamp) into an embed URL.
+  function youtubeEmbed(url) {
+    try {
+      const u = new URL(url);
+      let id = "";
+      if (u.hostname.endsWith("youtu.be")) id = u.pathname.slice(1);
+      else if (u.hostname.includes("youtube.com")) {
+        if (u.pathname === "/watch") id = u.searchParams.get("v");
+        else { const m = u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/); if (m) id = m[2]; }
+      }
+      if (!id || !/^[\w-]{6,}$/.test(id)) return "";
+      const t = u.searchParams.get("t") || u.searchParams.get("start") || "";
+      let secs = 0;
+      if (/^\d+s?$/.test(t)) secs = parseInt(t, 10);
+      else { const m = t.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/); if (m) secs = (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0); }
+      return "https://www.youtube-nocookie.com/embed/" + id + (secs ? "?start=" + secs : "");
+    } catch (e) { return ""; }
+  }
+
+  // Build the sheet's CSV address from whatever link was pasted.
+  function csvUrl(input) {
+    input = (input || "").trim();
+    if (!input || input.startsWith("__")) return "";
+    if (/\/pub(\?|$)|output=csv/.test(input)) return input.includes("output=csv") ? input : input + (input.includes("?") ? "&" : "?") + "output=csv";
+    const m = input.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+    const id = m ? m[1] : (/^[a-zA-Z0-9-_]{30,}$/.test(input) ? input : "");
+    if (!id) return "";
+    const g = input.match(/[#&?]gid=(\d+)/);
+    return "https://docs.google.com/spreadsheets/d/" + id + "/gviz/tq?tqx=out:csv" + (g ? "&gid=" + g[1] : "");
+  }
+
+  function build(rows) {
+    const map = new Map();
+    rows.forEach((r, i) => {
+      const name = r.politician || r.name;
+      if (!name) return;
+      const key = slug(name);
+      if (!map.has(key)) map.set(key, { name, slug: key, party: "", role: "", photo: "", clips: [] });
+      const p = map.get(key);
+      p.party = p.party || r.party || "";
+      p.role = p.role || r.role || "";
+      p.photo = p.photo || safeUrl(r.photo_url || r.photo);
+      p.clips.push({
+        tag: r.tag || "Untagged",
+        pair: r.pair_id || r.pair || ("solo-" + i),
+        rawDate: r.date, date: parseDate(r.date),
+        summary: r.summary || "",
+        link: safeUrl(r.link || r.url),
+        source: r.source || "",
+        sample: /^(y|yes|true|1)$/i.test(r.sample || "")
+      });
+    });
+    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  function avatar(p, big) {
+    const cls = "avatar" + (big ? " big" : "");
+    return p.photo
+      ? `<img class="${cls}" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;${cls}&quot;>${esc(initials(p.name))}</div>'">`
+      : `<div class="${cls}">${esc(initials(p.name))}</div>`;
+  }
+
+  function tagCounts(p) {
+    const counts = {};
+    const seen = new Set();
+    p.clips.forEach(c => { const k = c.tag + "|" + c.pair; if (!seen.has(k)) { seen.add(k); counts[c.tag] = (counts[c.tag] || 0) + 1; } });
+    return counts;
+  }
+
+  // ---------- views ----------
+  function viewHome(query) {
+    const q = (query || "").toLowerCase().trim();
+    const list = PEOPLE.filter(p => !q || p.name.toLowerCase().includes(q) || (p.party || "").toLowerCase().includes(q));
+    const total = PEOPLE.reduce((n, p) => n + Object.values(tagCounts(p)).reduce((a, b) => a + b, 0), 0);
+    app.innerHTML = `
+      <div class="search"><input id="q" type="search" placeholder="Search a politician by name…" value="${esc(query || "")}" autocomplete="off" aria-label="Search politicians"></div>
+      <div class="hint">${PEOPLE.length} politicians · ${total} documented entries</div>
+      ${noticeHtml()}
+      <div class="grid" style="margin-top:16px">
+        ${list.map(p => `
+          <a class="pcard" href="#/p/${p.slug}">
+            ${avatar(p)}
+            <div><div class="pname">${esc(p.name)} ${p.clips.some(c => c.sample) ? '<span class="badge">SAMPLE</span>' : ""}</div>
+            <div class="pmeta">${esc([p.party, p.role].filter(Boolean).join(" · "))}</div>
+            <div class="pmeta">${Object.keys(tagCounts(p)).length} tag${Object.keys(tagCounts(p)).length === 1 ? "" : "s"}</div></div>
+          </a>`).join("") || `<p class="empty">No politician matches “${esc(query)}”. Know of one we should add? <a href="${esc(FORM)}" target="_blank" rel="noopener">Suggest a clip</a>.</p>`}
+      </div>`;
+    const input = document.getElementById("q");
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+    input.addEventListener("input", () => {
+      history.replaceState(null, "", input.value ? "#/?q=" + encodeURIComponent(input.value) : "#/");
+      const pos = input.selectionStart;
+      viewHome(input.value);
+      const again = document.getElementById("q"); again.setSelectionRange(pos, pos);
+    });
+  }
+
+  function noticeHtml() {
+    if (usingSamples) return `<div class="notice"><strong>Preview mode.</strong> Showing built-in sample entries marked SAMPLE. ${loadError ? esc(loadError) + " " : ""}Connect your Google Sheet in the settings at the top of index.html to show your own entries.</div>`;
+    return "";
+  }
+
+  function viewProfile(s, activeTag) {
+    const p = PEOPLE.find(x => x.slug === s);
+    if (!p) { app.innerHTML = `<p class="crumb"><a href="#/">← All politicians</a></p><p class="empty">Politician not found.</p>`; return; }
+    const counts = tagCounts(p);
+    const tags = Object.keys(counts).sort();
+    if (!activeTag && tags.length === 1) activeTag = tags[0];
+    let body = "";
+    if (activeTag) {
+      const clips = p.clips.filter(c => c.tag === activeTag);
+      const groups = new Map();
+      clips.forEach(c => { if (!groups.has(c.pair)) groups.set(c.pair, []); groups.get(c.pair).push(c); });
+      const pairs = [...groups.values()].map(g => g.sort((a, b) => (a.date || 0) - (b.date || 0)));
+      pairs.sort((a, b) => (b[b.length - 1].date || 0) - (a[a.length - 1].date || 0));
+      body = `
+        ${TAG_INFO[activeTag] ? `<p class="tagdesc">${esc(activeTag)}: ${esc(TAG_INFO[activeTag])}</p>` : ""}
+        ${pairs.map(g => pairHtml(g)).join("")}`;
+    } else {
+      body = `<p class="empty">Pick a tag above to see the clips side by side.</p>`;
+    }
+    app.innerHTML = `
+      <p class="crumb"><a href="#/">← All politicians</a></p>
+      ${noticeHtml()}
+      <section class="profile">
+        ${avatar(p, true)}
+        <div><h1>${esc(p.name)}</h1><div class="pmeta">${esc([p.party, p.role].filter(Boolean).join(" · "))}</div></div>
+      </section>
+      <div class="tags">
+        ${tags.map(t => `<a class="tag ${t === activeTag ? "active" : ""}" href="#/p/${p.slug}/${encodeURIComponent(t)}">${esc(t)} <span class="count">${counts[t]}</span></a>`).join("")}
+      </div>
+      ${body}`;
+    window.scrollTo(0, 0);
+  }
+
+  function pairHtml(g) {
+    const isPair = g.length > 1;
+    const first = g[0], last = g[g.length - 1];
+    const title = isPair ? "Then vs now" : "On the record";
+    return `
+      <article class="pair">
+        <div class="pair-head">
+          <div class="pair-title">${title} ${g.some(c => c.sample) ? '<span class="badge">SAMPLE</span>' : ""}</div>
+          <div class="gap">${isPair ? esc(yearsBetween(first.date, last.date)) : ""}</div>
+        </div>
+        <div class="sides ${isPair ? "" : "single"}">
+          ${g.map((c, i) => clipHtml(c, !isPair ? "solo" : i === 0 ? "then" : i === g.length - 1 ? "now" : "then")).join("")}
+        </div>
+      </article>`;
+  }
+
+  function clipHtml(c, kind) {
+    const label = { then: "Then", now: "Now", solo: "Clip" }[kind];
+    const yt = c.link ? youtubeEmbed(c.link) : "";
+    let media = "";
+    if (yt) media = `<div class="embed"><iframe src="${esc(yt)}" title="${esc(c.summary)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+    else if (c.link) media = `<a class="srccard" href="${esc(c.link)}" target="_blank" rel="noopener">Read the source ↗<small>${esc(c.source || new URL(c.link).hostname)}</small></a>`;
+    return `
+      <div class="clip">
+        <div class="clip-label ${kind}">${label}</div>
+        ${media}
+        <div class="clip-body">
+          <div class="date">${fmtDate(c.date, c.rawDate)}</div>
+          <p class="summary">${esc(c.summary)}</p>
+          <div class="src">Source: ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.source || "link")}</a>` : esc(c.source || "not given")}</div>
+        </div>
+      </div>`;
+  }
+
+  function route() {
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    if (h.startsWith("p/")) {
+      const parts = h.slice(2).split("/");
+      viewProfile(parts[0], parts.slice(1).join("/") || "");
+    } else {
+      const m = location.hash.match(/[?&]q=([^&]*)/);
+      viewHome(m ? decodeURIComponent(m[1]) : "");
+    }
+  }
+
+  // ---------- start ----------
+  const FORM = (FORM_URL && !FORM_URL.startsWith("__")) ? FORM_URL : "#";
+  ["suggestBtn", "suggestLink"].forEach(id => {
+    const a = document.getElementById(id);
+    a.href = FORM;
+    if (FORM === "#") a.addEventListener("click", e => { e.preventDefault(); alert("The suggestion form isn't connected yet."); });
+  });
+  document.getElementById("tagList").innerHTML = Object.entries(TAG_INFO).map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("");
+
+  async function load() {
+    const url = csvUrl(SHEET_URL);
+    let rows = [];
+    if (url) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        if (/^\s*</.test(text)) throw new Error("the sheet isn't shared publicly");
+        rows = parseCSV(text);
+        if (!rows.length) throw new Error("the sheet is empty");
+      } catch (e) {
+        loadError = "Couldn't read the Google Sheet (" + e.message + ").";
+        console.warn(loadError);
+      }
+    }
+    if (!rows.length) {
+      usingSamples = true;
+      rows = parseCSV(document.getElementById("sample-data").textContent.trim());
+    }
+    PEOPLE = build(rows);
+    route();
+  }
+  window.addEventListener("hashchange", route);
+  load();
+})();
+</script>
+</body>
+</html>
