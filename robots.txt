@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://thepoolitics.com/sitemap.xml
+
+# AI and LLM summary of this site: https://thepoolitics.com/llms.txt

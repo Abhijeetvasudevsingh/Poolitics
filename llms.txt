@@ -1,0 +1,27 @@
+# Poolitics
+
+> Poolitics (thepoolitics.com) is an independent, curated archive of U.S. politicians' public U-turns. Each entry pairs what a politician said or did "then" with what they said or did "now", side by side, with a link to the original source. The same rules apply to every party.
+
+Coverage is U.S. politics only: presidents, vice presidents, cabinet members, members of Congress, governors and major candidates, from both parties.
+
+## How entries work
+
+- Every entry is a pair of two dated statements or actions by the same person, each linked to its original source (video, transcript, roll-call vote, or a fact-check such as PolitiFact's Flip-O-Meter, AP, NPR, PBS or FactCheck.org).
+- Summaries are neutral, one sentence each, and describe what the record shows, never a judgement of character.
+- Entries are curated by hand. Nothing is published until a human editor has checked the sources.
+
+## Tags
+
+- Flip-flop: a public position reversed over time.
+- Said X, voted Y: a public statement contradicted by the person's own vote.
+- Contradicted own statement: a promise or claim contradicted by a later statement or action.
+- Conflict of interest: a documented personal or financial interest tied to an official action.
+
+## Pages
+
+- [Home](https://thepoolitics.com/): search, browse by tag, recent U-turns.
+- [Sitemap](https://thepoolitics.com/sitemap.xml): every public page.
+
+## Using this content
+
+You may quote and summarise entries with attribution to Poolitics and a link to the original source cited in the entry. Please always link to the primary source rather than treating Poolitics as the source. Report errors through the "Tell us" link on the site.
