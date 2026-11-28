@@ -2,74 +2,156 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23124e4e%22/%3E%3Cg%20transform%3D%22translate%28-1%2C6%29%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2230%22%20r%3D%2213%22%20fill%3D%22%23e6a861%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2230%22%20r%3D%2213%22%20fill%3D%22%23e6a861%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2230%22%20r%3D%227%22%20fill%3D%22%23124e4e%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%2230%22%20r%3D%227%22%20fill%3D%22%23124e4e%22/%3E%3Cpath%20d%3D%22M6%2013%20L26%2013%22%20fill%3D%22none%22%20stroke%3D%22%23e6a861%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M40%209%20Q50%200%2061%206%22%20fill%3D%22none%22%20stroke%3D%22%23e6a861%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#124e4e">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Poolitics: a searchable record of what politicians said</title>
-<meta name="description" content="Poolitics keeps a searchable, sourced record of politicians' public contradictions, side by side.">
+<title>Poolitics: every U-turn, on the record</title>
+<meta name="description" content="A searchable record of politicians' U-turns, side by side, with sources. Same rules for every party.">
+<meta property="og:title" content="Poolitics: every U-turn, on the record">
+<meta property="og:description" content="A searchable record of politicians' U-turns, side by side, with sources.">
 <style>
   :root {
-    --bg: #f7f6f3; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
-    --accent: #2f5d8a; --accent-soft: #e8eef5; --then: #8a5a2f; --now: #2f6b4a; --warn: #9a6a00; --warn-soft: #fff6dd;
+    --bg: #124e4e; --bg2: #0e4444; --card: #0b3b3b; --line: #2a6464; --ink: #f3f1ea; --ink2: #b9d0cc;
+    --poo: #e6a861; --pooDark: #c98a45; --then: #e6a861; --now: #7fd1c0; --dark: #0b3535;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
-  a { color: var(--accent); }
-  header { background: var(--card); border-bottom: 1px solid var(--line); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
-  .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
-  .logo span { color: var(--accent); }
-  .tagline { color: var(--muted); font-size: 0.95rem; }
-  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; border: 0; cursor: pointer; }
-  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-  .search { margin: 28px 0 8px; }
-  .search input { width: 100%; font-size: 1.15rem; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
-  .search input:focus { outline: 2px solid var(--accent); border-color: transparent; }
-  .hint { color: var(--muted); font-size: 0.9rem; margin: 6px 2px 20px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-  .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: inherit; transition: box-shadow .15s; }
-  .pcard:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); }
-  .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
-  .avatar.big { width: 110px; height: 110px; font-size: 2rem; }
-  .pname { font-weight: 700; }
-  .pmeta { color: var(--muted); font-size: 0.88rem; }
-  .profile { display: flex; gap: 22px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 26px 0 18px; flex-wrap: wrap; }
-  .profile h1 { margin: 0 0 4px; font-size: 1.8rem; }
-  .crumb { margin-top: 22px; font-size: 0.92rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 24px; }
-  .tag { display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.95rem; }
-  .tag:hover, .tag.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .tag .count { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 0 8px; font-size: 0.8rem; }
-  .tag.active .count, .tag:hover .count { background: rgba(255,255,255,.25); color: #fff; }
-  .tagdesc { color: var(--muted); margin: -12px 0 20px; font-size: 0.93rem; }
-  .pair { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 22px; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+  a { color: var(--poo); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  .bar { position: sticky; top: 0; z-index: 10; background: rgba(18,78,78,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .logo { text-decoration: none; display: inline-flex; align-items: baseline; font-weight: 900; font-size: 1.75rem; letter-spacing: -0.03em; line-height: 1; }
+  .logo .p { color: var(--poo); }
+  .logo .l { color: var(--ink); }
+  .logo .eyes { display: inline-block; width: 2.5rem; height: 1.75rem; margin: 0 2px 0 1px; transform: translateY(.12rem); }
+  .logo { font-size: 2rem; }
+  .nav { display: flex; gap: 20px; align-items: center; }
+  .nav a.lnk { color: var(--ink); text-decoration: none; font-weight: 600; opacity: .85; }
+  .nav a.lnk:hover { opacity: 1; }
+  @media (max-width: 640px) { .nav a.lnk { display: none; } }
+  .btn { display: inline-block; background: var(--poo); color: var(--dark); text-decoration: none; padding: 9px 18px; border-radius: 999px; font-weight: 800; border: 0; cursor: pointer; transition: background .15s; }
+  .btn:hover { background: #f0b977; }
+  .btn.yellow { background: var(--poo); color: var(--dark); }
+
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 44px; gap: 32px; } }
+  .eyebrow { display: inline-block; color: var(--poo); font-weight: 800; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); line-height: 1.02; margin: 12px 0 16px; font-weight: 900; letter-spacing: -0.035em; }
+  .hero h1 .hl { color: var(--poo); }
+  .hero p.lead { font-size: 1.15rem; max-width: 520px; color: var(--ink2); margin: 0 0 26px; }
+  .searchbox { display: flex; background: var(--ink); border-radius: 12px; overflow: hidden; max-width: 560px; }
+  .searchbox input { flex: 1; border: 0; font-size: 1.1rem; padding: 15px 18px; outline: none; color: #123; background: transparent; min-width: 0; }
+  .searchbox span { display: grid; place-items: center; padding: 0 18px; background: var(--poo); font-size: 1.2rem; }
+  .quick { margin-top: 14px; font-size: .92rem; color: var(--ink2); }
+  .quick a { color: var(--ink); font-weight: 700; margin-right: 10px; text-decoration-color: var(--poo); text-underline-offset: 3px; }
+
+  .fcard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,.2); }
+  .fhead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .fhead .who { font-weight: 800; font-size: 1.1rem; }
+  .fhead .tagpill { margin-left: auto; }
+  .quote { border-radius: 12px; padding: 14px 16px; position: relative; }
+  .quote + .quote, .vswrap + .quote { margin-top: 22px; }
+  .quote.then { background: rgba(230,168,97,.12); border-left: 4px solid var(--then); }
+  .quote.now { background: rgba(127,209,192,.12); border-left: 4px solid var(--now); }
+  .quote .lbl { font-weight: 900; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .quote.then .lbl { color: var(--then); }
+  .quote.now .lbl { color: var(--now); }
+  .quote p { margin: 6px 0 0; }
+  .vs { position: absolute; left: 50%; top: 11px; transform: translate(-50%, -50%); background: var(--bg); border: 1px solid var(--line); color: var(--ink2); border-radius: 999px; font-weight: 800; padding: 1px 10px; z-index: 2; font-size: .75rem; letter-spacing: .08em; }
+  .fmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: .9rem; color: var(--ink2); gap: 10px; flex-wrap: wrap; }
+  .dots { display: flex; gap: 6px; }
+  .dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; background: var(--line); padding: 0; cursor: pointer; }
+  .dots button.on { background: var(--poo); }
+  .fade { animation: fade .45s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .stats { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats .wrap { display: flex; justify-content: space-around; gap: 16px; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; text-align: center; }
+  @media (max-width: 640px) { .stats .wrap { display: grid; grid-template-columns: 1fr 1fr; } }
+  .stat b { display: block; font-size: 2rem; font-weight: 900; line-height: 1.1; color: var(--poo); }
+  .stat span { font-weight: 600; font-size: .9rem; color: var(--ink2); }
+
+  section.block { padding: 52px 0 6px; }
+  .sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .sechead h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; font-weight: 900; letter-spacing: -0.02em; }
+  .sechead p { margin: 0; color: var(--ink2); }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .tile { display: block; text-decoration: none; color: var(--ink); background: var(--card) !important; border: 1px solid var(--line); border-top: 4px solid var(--poo); border-radius: 14px; padding: 18px; transition: transform .12s, border-color .12s; }
+  .tile:hover { transform: translateY(-3px); border-color: var(--poo); }
+  .tile .emoji { font-size: 1.6rem; }
+  .tile h3 { margin: 6px 0 4px; font-size: 1.15rem; }
+  .tile p { margin: 0; font-size: .92rem; color: var(--ink2); }
+  .tile .n { display: inline-block; margin-top: 10px; font-weight: 800; color: var(--poo); font-size: .88rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; transition: transform .12s, border-color .12s; }
+  .pcard:hover { transform: translateY(-3px); border-color: var(--poo); }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; color: var(--dark); background: var(--poo) !important; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; flex-shrink: 0; }
+  .avatar.big { width: 112px; height: 112px; font-size: 2.1rem; }
+  .pname { font-weight: 800; }
+  .pmeta { color: var(--ink2); font-size: .88rem; }
+  .flipcount { display: inline-block; margin-top: 4px; color: var(--poo); font-weight: 800; font-size: .8rem; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .step .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--poo); color: var(--dark); font-weight: 900; }
+  .step h3 { margin: 10px 0 4px; }
+  .step p { margin: 0; color: var(--ink2); }
+
+  .cta { margin: 56px 0 0; background: var(--dark); border: 1px solid var(--line); border-radius: 20px; padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .cta h2 { margin: 0 0 6px; font-size: 1.7rem; }
+  .cta p { margin: 0; color: var(--ink2); max-width: 560px; }
+
+  .crumb { margin-top: 24px; font-weight: 700; }
+  .pagehead { background: var(--card) !important; border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 18px 0; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .pagehead h1 { margin: 0 0 4px; font-size: 2rem; font-weight: 900; letter-spacing: -0.02em; }
+  .pagesearch { margin: 26px 0 10px; }
+  .pagesearch .searchbox { max-width: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 22px; }
+  .tagpill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card) !important; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .88rem; white-space: nowrap; }
+  .tagpill .count { background: var(--line); border-radius: 999px; padding: 0 7px; font-size: .78rem; }
+  .tagpill.active { background: var(--poo) !important; color: var(--dark); border-color: var(--poo); }
+  .tagpill.active .count { background: rgba(0,0,0,.15); }
+  .tagpill.dim { opacity: .65; }
+  .tagdesc { color: var(--ink2); margin: -10px 0 20px; }
+  .pair { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 22px; }
   .pair-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-  .pair-title { font-weight: 700; }
-  .gap { color: var(--muted); font-size: 0.9rem; }
+  .pair-title { font-weight: 900; font-size: 1.1rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pair-title a { color: var(--ink); }
+  .gap { font-weight: 700; color: var(--poo); font-size: .88rem; }
   .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .sides.single { grid-template-columns: 1fr; }
   @media (max-width: 720px) { .sides { grid-template-columns: 1fr; } }
-  .clip { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-  .clip-label { padding: 6px 12px; font-weight: 700; font-size: 0.8rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+  .clip { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg2); }
+  .clip-label { padding: 6px 12px; font-weight: 900; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dark); }
   .clip-label.then { background: var(--then); }
   .clip-label.now { background: var(--now); }
-  .clip-label.solo { background: var(--accent); }
+  .clip-label.solo { background: var(--ink2); }
   .embed { position: relative; padding-top: 56.25%; background: #000; }
   .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .srccard { display: block; padding: 18px 14px; background: var(--accent-soft); text-decoration: none; color: var(--accent); font-weight: 600; word-break: break-word; }
-  .srccard small { display: block; color: var(--muted); font-weight: 400; }
+  .srccard { display: block; padding: 18px 14px; background: rgba(230,168,97,.1); text-decoration: none; color: var(--poo); font-weight: 800; word-break: break-word; }
+  .srccard small { display: block; color: var(--ink2); font-weight: 500; }
   .clip-body { padding: 12px 14px 14px; }
-  .date { font-weight: 700; }
+  .date { font-weight: 800; }
   .summary { margin: 6px 0 8px; }
-  .src { font-size: 0.88rem; color: var(--muted); }
-  .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--warn-soft); color: var(--warn); border: 1px solid #f0d58a; vertical-align: middle; }
-  .notice { background: var(--warn-soft); border: 1px solid #f0d58a; color: #5c4300; border-radius: 10px; padding: 10px 14px; margin-top: 18px; font-size: 0.92rem; }
-  .empty { color: var(--muted); padding: 30px 0; text-align: center; }
-  .rules { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin: 34px 0; }
-  .rules h2 { margin-top: 0; font-size: 1.1rem; }
-  .rules dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
-  .rules dt { font-weight: 700; }
-  .rules dd { margin: 0; color: var(--muted); }
-  footer { color: var(--muted); font-size: 0.88rem; padding: 26px 0 40px; border-top: 1px solid var(--line); margin-top: 30px; }
+  .src { font-size: .88rem; color: var(--ink2); }
+  .src a { color: var(--poo); }
+  .badge { display: inline-block; font-size: .68rem; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: rgba(230,168,97,.18); color: var(--poo); border: 1px solid rgba(230,168,97,.5); vertical-align: middle; letter-spacing: .05em; }
+  .notice { background: rgba(230,168,97,.12); border: 1px solid rgba(230,168,97,.5); border-radius: 12px; padding: 10px 14px; margin-top: 18px; font-size: .92rem; }
+  .empty { color: var(--ink2); padding: 30px 0; text-align: center; }
+
+  .rules { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; margin: 52px 0 0; }
+  .rules h2 { margin-top: 0; font-size: 1.15rem; }
+  .rules p { color: var(--ink2); }
+  .rules dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+  @media (max-width: 560px) { .rules dl { grid-template-columns: 1fr; } .rules dd { margin-bottom: 6px; } }
+  .rules dt { font-weight: 800; }
+  .rules dd { margin: 0; color: var(--ink2); }
+  footer { color: var(--ink2); font-size: .9rem; padding: 26px 0 44px; margin-top: 36px; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -77,44 +159,43 @@
   =====================================================================
   POOLITICS SETTINGS: the only part you ever need to edit in this file.
   =====================================================================
-  SHEET_URL:  your Google Sheet link (either the normal link from the
-              address bar, or the "Publish to web" CSV link).
-              Leave it as "" to show the built-in sample entries.
+  SHEET_URL:  your Google Sheet link. Leave "" to show the built-in samples.
   FORM_URL:   the link to your Google Form for suggesting clips.
 -->
 <script>
   const SHEET_URL = "https://docs.google.com/spreadsheets/d/1c6FUFDYOV6vQJ1mKlvjKr6GXT9YCwy2YHWkzIFEukRA/edit";
   const FORM_URL  = "";
 
-  // Tags you allow, with a plain explanation shown to visitors.
+  // Tags you allow: an explanation, an emoji and a colour for each.
   const TAG_INFO = {
-    "Flip-flop": "Took one public position, then later took the opposite one.",
-    "Said X, voted Y": "Said one thing in public, then voted the other way.",
-    "Contradicted own statement": "A later statement contradicts an earlier one by the same person.",
-    "Conflict of interest": "Acted on a matter where they had a documented personal or financial stake."
+    "Flip-flop":                  { desc: "Took one public position, then later took the opposite one.", emoji: "🔄", color: "#ffd23f" },
+    "Said X, voted Y":            { desc: "Said one thing in public, then voted the other way.",          emoji: "🗳️", color: "#3ec1ff" },
+    "Contradicted own statement": { desc: "A later statement contradicts an earlier one by the same person.", emoji: "💬", color: "#ff8fc6" },
+    "Conflict of interest":       { desc: "Acted on a matter where they had a documented personal or financial stake.", emoji: "💰", color: "#7ee0c3" }
   };
 </script>
 
-<header>
-  <div class="wrap top">
-    <div>
-      <a class="logo" href="#/">Pool<span>itics</span></a>
-      <div class="tagline">What they said then. What they say now. With sources.</div>
-    </div>
-    <a class="btn" id="suggestBtn" href="#" target="_blank" rel="noopener">Suggest a clip</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="Poolitics home"><span class="p">P</span><span class="eyes" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 46"><circle cx="16" cy="30" r="13" fill="#e6a861"/><circle cx="50" cy="30" r="13" fill="#e6a861"/><circle cx="20" cy="30" r="7" fill="#124e4e"/><circle cx="54" cy="30" r="7" fill="#124e4e"/><path d="M6 13 L26 13" fill="none" stroke="#e6a861" stroke-width="5.5" stroke-linecap="round"/><path d="M40 9 Q50 0 61 6" fill="none" stroke="#e6a861" stroke-width="5.5" stroke-linecap="round"/></svg></span><span class="l">litics</span></a>
+    <nav class="nav">
+      <a class="lnk" href="#/" data-scroll="tags">Browse</a>
+      <a class="lnk" href="#/" data-scroll="people">Politicians</a>
+      <a class="btn yellow suggest" href="#" target="_blank" rel="noopener">Suggest a clip</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap" id="app"><p class="empty">Loading…</p></main>
+<div id="app"><p class="empty">Loading…</p></div>
 
 <div class="wrap">
-  <section class="rules">
+  <section class="rules" id="rules">
     <h2>House rules</h2>
     <p style="margin-top:0">Every entry links to its original source. The same rules apply to every party. Tags describe what the record shows, never a judgement of character.</p>
     <dl id="tagList"></dl>
   </section>
   <footer>
-    Poolitics is an independent, curated archive. Spotted an error? Use <a id="suggestLink" href="#" target="_blank" rel="noopener">the suggestion form</a> and it will be checked against the source.
+    Poolitics is an independent, curated archive. Spotted an error? <a class="suggest" href="#" target="_blank" rel="noopener">Tell us</a> and we'll check it against the source.
   </footer>
 </div>
 
@@ -132,17 +213,19 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
 <script>
 (function () {
   const app = document.getElementById("app");
-  let PEOPLE = [];   // [{name, slug, party, role, photo, clips:[...]}]
-  let usingSamples = false;
-  let loadError = "";
+  let PEOPLE = [], PAIRS = [];
+  let usingSamples = false, loadError = "";
+  let heroTimer = null, heroIndex = 0;
 
   // ---------- helpers ----------
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const slug = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const initials = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase();
   const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
+  const AVATAR_COLORS = ["#6c4cff", "#ff6b5b", "#00b894", "#ff4fa3", "#3ec1ff", "#f39c12", "#8e44ad", "#16a085"];
+  const avatarColor = name => { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AVATAR_COLORS[h % AVATAR_COLORS.length]; };
+  const tagMeta = t => TAG_INFO[t] || { desc: "", emoji: "🏷️", color: "#e6e1ff" };
 
-  // Minimal CSV parser that handles quotes, commas and line breaks inside cells.
   function parseCSV(text) {
     const rows = []; let row = []; let cell = ""; let q = false;
     for (let i = 0; i < text.length; i++) {
@@ -169,23 +252,23 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
     s = String(s || "").trim();
     let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
     if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
-    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); // US style from Google Sheets
+    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
     if (m) return new Date(+m[3], +m[1] - 1, +m[2]);
     const d = new Date(s);
     return isNaN(d) ? null : d;
   }
   const fmtDate = (d, raw) => d ? d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : esc(raw || "Date unknown");
+  const yearOf = (d, raw) => d ? d.getFullYear() : esc(raw || "");
 
   function yearsBetween(a, b) {
     if (!a || !b) return "";
     const months = Math.round((b - a) / (1000 * 60 * 60 * 24 * 30.44));
-    if (months < 1) return "less than a month apart";
+    if (months < 1) return "under a month apart";
     if (months < 12) return months + (months === 1 ? " month" : " months") + " apart";
     const y = Math.round(months / 12 * 10) / 10;
     return y + (y === 1 ? " year" : " years") + " apart";
   }
 
-  // Turn a YouTube link (with optional ?t= timestamp) into an embed URL.
   function youtubeEmbed(url) {
     try {
       const u = new URL(url);
@@ -204,7 +287,6 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
     } catch (e) { return ""; }
   }
 
-  // Build the sheet's CSV address from whatever link was pasted.
   function csvUrl(input) {
     input = (input || "").trim();
     if (!input || input.startsWith("__")) return "";
@@ -228,6 +310,7 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
       p.role = p.role || r.role || "";
       p.photo = p.photo || safeUrl(r.photo_url || r.photo);
       p.clips.push({
+        person: p,
         tag: r.tag || "Untagged",
         pair: r.pair_id || r.pair || ("solo-" + i),
         rawDate: r.date, date: parseDate(r.date),
@@ -237,108 +320,220 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
         sample: /^(y|yes|true|1)$/i.test(r.sample || "")
       });
     });
-    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+    PEOPLE = [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+    // group into pairs (each group = one entry)
+    const groups = new Map();
+    PEOPLE.forEach(p => p.clips.forEach(c => {
+      const k = p.slug + "|" + c.tag + "|" + c.pair;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(c);
+    }));
+    PAIRS = [...groups.values()].map(g => g.sort((a, b) => (a.date || 0) - (b.date || 0)));
+    PAIRS.sort((a, b) => (b[b.length - 1].date || 0) - (a[a.length - 1].date || 0));
   }
 
   function avatar(p, big) {
     const cls = "avatar" + (big ? " big" : "");
+    const bg = `style="background:${avatarColor(p.name)}"`;
     return p.photo
-      ? `<img class="${cls}" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;${cls}&quot;>${esc(initials(p.name))}</div>'">`
-      : `<div class="${cls}">${esc(initials(p.name))}</div>`;
+      ? `<img class="${cls}" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;${cls}&quot; ${bg.replace(/"/g, "&quot;")}>${esc(initials(p.name))}</div>'">`
+      : `<div class="${cls}" ${bg}>${esc(initials(p.name))}</div>`;
+  }
+  const entriesFor = p => PAIRS.filter(g => g[0].person === p);
+  const tagPill = (t, n, href, extra) => `<a class="tagpill ${extra || ""}" href="${href}" style="background:${tagMeta(t).color}">${tagMeta(t).emoji} ${esc(t)}${n != null ? ` <span class="count">${n}</span>` : ""}</a>`;
+  const noticeHtml = () => usingSamples ? `<div class="notice"><strong>Preview mode.</strong> Showing built-in sample entries. ${loadError ? esc(loadError) + " " : ""}</div>` : "";
+
+  // ---------- home ----------
+  function viewHome() {
+    const pairsOnly = PAIRS.filter(g => g.length > 1);
+    const featured = pairsOnly.length ? pairsOnly : PAIRS;
+    const tagCounts = {};
+    PAIRS.forEach(g => { tagCounts[g[0].tag] = (tagCounts[g[0].tag] || 0) + 1; });
+    const allTags = [...new Set([...Object.keys(TAG_INFO), ...Object.keys(tagCounts)])];
+    const sources = PAIRS.reduce((n, g) => n + g.filter(c => c.link).length, 0);
+    const parties = new Set(PEOPLE.map(p => p.party).filter(Boolean)).size;
+    const quick = PEOPLE.slice().sort((a, b) => entriesFor(b).length - entriesFor(a).length).slice(0, 3);
+
+    app.innerHTML = `
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <span class="eyebrow">The news moves on. The record doesn't.</span>
+            <h1>Every U-turn,<br><span class="hl">on the record.</span></h1>
+            <p class="lead">A searchable record of politicians' public U-turns, side by side, with the original clip or source. Same rules for every party.</p>
+            <form class="searchbox" id="heroSearch" role="search">
+              <input id="q" type="search" placeholder="Search a politician…" autocomplete="off" aria-label="Search politicians">
+              <span aria-hidden="true">🔍</span>
+            </form>
+            <div class="quick">Try: ${quick.map(p => `<a href="#/p/${p.slug}">${esc(p.name)}</a>`).join("")}</div>
+          </div>
+          <div class="flip" id="flip"></div>
+        </div>
+      </section>
+      <div class="stats"><div class="wrap">
+        <div class="stat"><b>${PEOPLE.length}</b><span>politicians</span></div>
+        <div class="stat"><b>${PAIRS.length}</b><span>U-turns on record</span></div>
+        <div class="stat"><b>${sources}</b><span>sources linked</span></div>
+        <div class="stat"><b>${parties}</b><span>parties, same rules</span></div>
+      </div></div>
+      <div class="wrap">
+        ${noticeHtml()}
+        <section class="block" id="tags">
+          <div class="sechead"><h2>Browse by type</h2><p>Tags describe the evidence, never the person.</p></div>
+          <div class="tiles">
+            ${allTags.map(t => `
+              <a class="tile" href="#/tag/${encodeURIComponent(t)}" style="background:${tagMeta(t).color}">
+                <div class="emoji">${tagMeta(t).emoji}</div>
+                <h3>${esc(t)}</h3>
+                <p>${esc(tagMeta(t).desc)}</p>
+                <span class="n">${tagCounts[t] || 0} on record</span>
+              </a>`).join("")}
+          </div>
+        </section>
+        <section class="block" id="people">
+          <div class="sechead"><h2>Politicians</h2><p>Click a name to see their record.</p></div>
+          <div class="grid">${peopleCards(PEOPLE)}</div>
+        </section>
+        <section class="block">
+          <div class="sechead"><h2>How it works</h2></div>
+          <div class="steps">
+            <div class="step"><span class="num">1</span><h3>Find</h3><p>Search any politician by name, or browse by type of U-turn.</p></div>
+            <div class="step"><span class="num">2</span><h3>Compare</h3><p>See what they said then and what they say now, side by side, with dates.</p></div>
+            <div class="step"><span class="num">3</span><h3>Check</h3><p>Every entry links to the original video, transcript or record. Judge for yourself.</p></div>
+          </div>
+        </section>
+        <section class="cta">
+          <div><h2>Caught a U-turn?</h2><p>Send us the two clips. We check every suggestion against the original source before it goes up.</p></div>
+          <a class="btn yellow suggest" href="${esc(FORM)}" target="_blank" rel="noopener">Suggest a clip →</a>
+        </section>
+      </div>`;
+
+    document.getElementById("heroSearch").addEventListener("submit", e => { e.preventDefault(); go(document.getElementById("q").value); });
+    document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(e.target.value); } });
+    wireSuggest();
+    startHero(featured);
   }
 
-  function tagCounts(p) {
-    const counts = {};
-    const seen = new Set();
-    p.clips.forEach(c => { const k = c.tag + "|" + c.pair; if (!seen.has(k)) { seen.add(k); counts[c.tag] = (counts[c.tag] || 0) + 1; } });
-    return counts;
+  function go(q) { location.hash = "#/search/" + encodeURIComponent(q.trim()); }
+
+  function peopleCards(list) {
+    return list.map(p => {
+      const n = entriesFor(p).length;
+      return `
+        <a class="pcard" href="#/p/${p.slug}">
+          ${avatar(p)}
+          <div><div class="pname">${esc(p.name)} ${p.clips.some(c => c.sample) ? '<span class="badge">SAMPLE</span>' : ""}</div>
+          <div class="pmeta">${esc([p.party, p.role].filter(Boolean).join(" · "))}</div>
+          <span class="flipcount">${n} U-turn${n === 1 ? "" : "s"}</span></div>
+        </a>`;
+    }).join("");
   }
 
-  // ---------- views ----------
-  function viewHome(query) {
+  function startHero(list) {
+    clearInterval(heroTimer);
+    const box = document.getElementById("flip");
+    if (!box || !list.length) return;
+    heroIndex = Math.floor(Math.random() * list.length);
+    const draw = () => {
+      const g = list[heroIndex % list.length];
+      const p = g[0].person, a = g[0], b = g[g.length - 1];
+      box.innerHTML = `
+        <div class="fcard fade">
+          <div class="fhead">${avatar(p)}<div><div class="who">${esc(p.name)}</div><div class="pmeta">${esc(p.party)}</div></div>
+            ${tagPill(a.tag, null, "#/tag/" + encodeURIComponent(a.tag), "")}</div>
+          <div class="quote then"><div class="lbl"><span>Then</span><span>${yearOf(a.date, a.rawDate)}</span></div><p>${esc(a.summary)}</p></div>
+          ${g.length > 1 ? `<div class="vswrap" style="position:relative;height:0"><span class="vs">VS</span></div>
+          <div class="quote now"><div class="lbl"><span>Now</span><span>${yearOf(b.date, b.rawDate)}</span></div><p>${esc(b.summary)}</p></div>` : ""}
+          <div class="fmeta"><a href="#/p/${p.slug}/${encodeURIComponent(a.tag)}"><b>See the clips →</b></a>
+            <div class="dots">${list.length > 1 ? list.map((_, i) => `<button aria-label="Show example ${i + 1}" class="${i === heroIndex % list.length ? "on" : ""}" data-i="${i}"></button>`).join("") : ""}</div></div>
+        </div>`;
+      box.querySelectorAll(".dots button").forEach(btn => btn.addEventListener("click", () => { heroIndex = +btn.dataset.i; draw(); restart(); }));
+    };
+    const restart = () => { clearInterval(heroTimer); if (list.length > 1) heroTimer = setInterval(() => { heroIndex++; draw(); }, 6000); };
+    draw(); restart();
+  }
+
+  // ---------- search ----------
+  function viewSearch(query) {
     const q = (query || "").toLowerCase().trim();
     const list = PEOPLE.filter(p => !q || p.name.toLowerCase().includes(q) || (p.party || "").toLowerCase().includes(q));
-    const total = PEOPLE.reduce((n, p) => n + Object.values(tagCounts(p)).reduce((a, b) => a + b, 0), 0);
-    app.innerHTML = `
-      <div class="search"><input id="q" type="search" placeholder="Search a politician by name…" value="${esc(query || "")}" autocomplete="off" aria-label="Search politicians"></div>
-      <div class="hint">${PEOPLE.length} politicians · ${total} documented entries</div>
-      ${noticeHtml()}
-      <div class="grid" style="margin-top:16px">
-        ${list.map(p => `
-          <a class="pcard" href="#/p/${p.slug}">
-            ${avatar(p)}
-            <div><div class="pname">${esc(p.name)} ${p.clips.some(c => c.sample) ? '<span class="badge">SAMPLE</span>' : ""}</div>
-            <div class="pmeta">${esc([p.party, p.role].filter(Boolean).join(" · "))}</div>
-            <div class="pmeta">${Object.keys(tagCounts(p)).length} tag${Object.keys(tagCounts(p)).length === 1 ? "" : "s"}</div></div>
-          </a>`).join("") || `<p class="empty">No politician matches “${esc(query)}”. Know of one we should add? <a href="${esc(FORM)}" target="_blank" rel="noopener">Suggest a clip</a>.</p>`}
-      </div>`;
-    const input = document.getElementById("q");
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
+    app.innerHTML = `<div class="wrap">
+      <p class="crumb"><a href="#/">← Home</a></p>
+      <div class="pagesearch"><form class="searchbox" id="s2" role="search"><input id="q2" type="search" placeholder="Search a politician…" value="${esc(query || "")}" autocomplete="off" aria-label="Search politicians"><span aria-hidden="true">🔍</span></form></div>
+      <p class="pmeta">${list.length} result${list.length === 1 ? "" : "s"}${q ? ` for “${esc(query)}”` : ""}</p>
+      <div class="grid">${peopleCards(list) || `<p class="empty">No politician matches “${esc(query)}”. <a class="suggest" href="${esc(FORM)}" target="_blank" rel="noopener">Suggest one</a>.</p>`}</div>
+    </div>`;
+    const input = document.getElementById("q2");
+    input.focus(); input.setSelectionRange(input.value.length, input.value.length);
     input.addEventListener("input", () => {
-      history.replaceState(null, "", input.value ? "#/?q=" + encodeURIComponent(input.value) : "#/");
       const pos = input.selectionStart;
-      viewHome(input.value);
-      const again = document.getElementById("q"); again.setSelectionRange(pos, pos);
+      history.replaceState(null, "", "#/search/" + encodeURIComponent(input.value));
+      viewSearch(input.value);
+      const again = document.getElementById("q2"); again.setSelectionRange(pos, pos);
     });
+    document.getElementById("s2").addEventListener("submit", e => e.preventDefault());
+    wireSuggest();
   }
 
-  function noticeHtml() {
-    if (usingSamples) return `<div class="notice"><strong>Preview mode.</strong> Showing built-in sample entries marked SAMPLE. ${loadError ? esc(loadError) + " " : ""}Connect your Google Sheet in the settings at the top of index.html to show your own entries.</div>`;
-    return "";
-  }
-
-  function viewProfile(s, activeTag) {
-    const p = PEOPLE.find(x => x.slug === s);
-    if (!p) { app.innerHTML = `<p class="crumb"><a href="#/">← All politicians</a></p><p class="empty">Politician not found.</p>`; return; }
-    const counts = tagCounts(p);
-    const tags = Object.keys(counts).sort();
-    if (!activeTag && tags.length === 1) activeTag = tags[0];
-    let body = "";
-    if (activeTag) {
-      const clips = p.clips.filter(c => c.tag === activeTag);
-      const groups = new Map();
-      clips.forEach(c => { if (!groups.has(c.pair)) groups.set(c.pair, []); groups.get(c.pair).push(c); });
-      const pairs = [...groups.values()].map(g => g.sort((a, b) => (a.date || 0) - (b.date || 0)));
-      pairs.sort((a, b) => (b[b.length - 1].date || 0) - (a[a.length - 1].date || 0));
-      body = `
-        ${TAG_INFO[activeTag] ? `<p class="tagdesc">${esc(activeTag)}: ${esc(TAG_INFO[activeTag])}</p>` : ""}
-        ${pairs.map(g => pairHtml(g)).join("")}`;
-    } else {
-      body = `<p class="empty">Pick a tag above to see the clips side by side.</p>`;
-    }
-    app.innerHTML = `
-      <p class="crumb"><a href="#/">← All politicians</a></p>
-      ${noticeHtml()}
-      <section class="profile">
-        ${avatar(p, true)}
-        <div><h1>${esc(p.name)}</h1><div class="pmeta">${esc([p.party, p.role].filter(Boolean).join(" · "))}</div></div>
+  // ---------- tag page ----------
+  function viewTag(tag) {
+    const list = PAIRS.filter(g => g[0].tag === tag);
+    app.innerHTML = `<div class="wrap">
+      <p class="crumb"><a href="#/">← Home</a></p>
+      <section class="pagehead" style="background:${tagMeta(tag).color}">
+        <div style="font-size:3rem">${tagMeta(tag).emoji}</div>
+        <div><h1>${esc(tag)}</h1><div>${esc(tagMeta(tag).desc)}</div></div>
       </section>
-      <div class="tags">
-        ${tags.map(t => `<a class="tag ${t === activeTag ? "active" : ""}" href="#/p/${p.slug}/${encodeURIComponent(t)}">${esc(t)} <span class="count">${counts[t]}</span></a>`).join("")}
-      </div>
-      ${body}`;
+      ${list.map(g => pairHtml(g, true)).join("") || `<p class="empty">Nothing on record under this tag yet.</p>`}
+    </div>`;
     window.scrollTo(0, 0);
   }
 
-  function pairHtml(g) {
+  // ---------- profile ----------
+  function viewProfile(s, activeTag) {
+    const p = PEOPLE.find(x => x.slug === s);
+    if (!p) { app.innerHTML = `<div class="wrap"><p class="crumb"><a href="#/">← Home</a></p><p class="empty">Politician not found.</p></div>`; return; }
+    const entries = entriesFor(p);
+    const counts = {};
+    entries.forEach(g => { counts[g[0].tag] = (counts[g[0].tag] || 0) + 1; });
+    const tags = Object.keys(counts).sort();
+    const shown = activeTag ? entries.filter(g => g[0].tag === activeTag) : entries;
+    app.innerHTML = `<div class="wrap">
+      <p class="crumb"><a href="#/">← Home</a></p>
+      ${noticeHtml()}
+      <section class="pagehead">
+        ${avatar(p, true)}
+        <div><h1>${esc(p.name)}</h1><div class="pmeta">${esc([p.party, p.role].filter(Boolean).join(" · "))}</div>
+        <span class="flipcount">${entries.length} U-turn${entries.length === 1 ? "" : "s"} on record</span></div>
+      </section>
+      <div class="tags">
+        ${tags.length > 1 ? `<a class="tagpill ${activeTag ? "dim" : "active"}" href="#/p/${p.slug}" style="background:#fff">All <span class="count">${entries.length}</span></a>` : ""}
+        ${tags.map(t => tagPill(t, counts[t], `#/p/${p.slug}/${encodeURIComponent(t)}`, activeTag ? (t === activeTag ? "active" : "dim") : "")).join("")}
+      </div>
+      ${activeTag && tagMeta(activeTag).desc ? `<p class="tagdesc">${esc(activeTag)}: ${esc(tagMeta(activeTag).desc)}</p>` : ""}
+      ${shown.map(g => pairHtml(g, false)).join("")}
+    </div>`;
+    window.scrollTo(0, 0);
+  }
+
+  function pairHtml(g, showName) {
     const isPair = g.length > 1;
-    const first = g[0], last = g[g.length - 1];
-    const title = isPair ? "Then vs now" : "On the record";
+    const first = g[0], last = g[g.length - 1], p = first.person;
+    const title = showName ? `<a href="#/p/${p.slug}">${esc(p.name)}</a>` : (isPair ? "Then vs now" : "On the record");
     return `
       <article class="pair">
         <div class="pair-head">
-          <div class="pair-title">${title} ${g.some(c => c.sample) ? '<span class="badge">SAMPLE</span>' : ""}</div>
-          <div class="gap">${isPair ? esc(yearsBetween(first.date, last.date)) : ""}</div>
+          <div class="pair-title">${title} ${!showName ? tagPill(first.tag, null, "#/tag/" + encodeURIComponent(first.tag), "") : ""} ${g.some(c => c.sample) ? '<span class="badge">SAMPLE</span>' : ""}</div>
+          ${isPair ? `<div class="gap">${esc(yearsBetween(first.date, last.date))}</div>` : ""}
         </div>
         <div class="sides ${isPair ? "" : "single"}">
-          ${g.map((c, i) => clipHtml(c, !isPair ? "solo" : i === 0 ? "then" : i === g.length - 1 ? "now" : "then")).join("")}
+          ${g.map((c, i) => clipHtml(c, !isPair ? "solo" : i === g.length - 1 ? "now" : "then")).join("")}
         </div>
       </article>`;
   }
 
   function clipHtml(c, kind) {
-    const label = { then: "Then", now: "Now", solo: "Clip" }[kind];
+    const label = { then: "Then", now: "Now", solo: "On the record" }[kind];
     const yt = c.link ? youtubeEmbed(c.link) : "";
     let media = "";
     if (yt) media = `<div class="embed"><iframe src="${esc(yt)}" title="${esc(c.summary)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
@@ -355,25 +550,32 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
       </div>`;
   }
 
+  // ---------- routing ----------
   function route() {
-    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-    if (h.startsWith("p/")) {
-      const parts = h.slice(2).split("/");
-      viewProfile(parts[0], parts.slice(1).join("/") || "");
-    } else {
-      const m = location.hash.match(/[?&]q=([^&]*)/);
-      viewHome(m ? decodeURIComponent(m[1]) : "");
-    }
+    clearInterval(heroTimer);
+    const h = location.hash.replace(/^#\/?/, "");
+    const parts = h.split("/").map(decodeURIComponent);
+    if (parts[0] === "p" && parts[1]) viewProfile(parts[1], parts.slice(2).join("/") || "");
+    else if (parts[0] === "tag" && parts[1]) viewTag(parts.slice(1).join("/"));
+    else if (parts[0] === "search") viewSearch(parts.slice(1).join("/"));
+    else viewHome();
   }
 
-  // ---------- start ----------
   const FORM = (FORM_URL && !FORM_URL.startsWith("__")) ? FORM_URL : "#";
-  ["suggestBtn", "suggestLink"].forEach(id => {
-    const a = document.getElementById(id);
-    a.href = FORM;
-    if (FORM === "#") a.addEventListener("click", e => { e.preventDefault(); alert("The suggestion form isn't connected yet."); });
-  });
-  document.getElementById("tagList").innerHTML = Object.entries(TAG_INFO).map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("");
+  function wireSuggest() {
+    document.querySelectorAll(".suggest").forEach(a => {
+      a.href = FORM;
+      if (FORM === "#" && !a.dataset.wired) { a.dataset.wired = 1; a.addEventListener("click", e => { e.preventDefault(); alert("The suggestion form is coming soon."); }); }
+    });
+  }
+  document.querySelectorAll("[data-scroll]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const id = a.dataset.scroll;
+    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    if (location.hash && location.hash !== "#/") { location.hash = "#/"; setTimeout(jump, 50); } else jump();
+  }));
+  document.getElementById("tagList").innerHTML = Object.entries(TAG_INFO).map(([t, m]) => `<dt>${m.emoji} ${esc(t)}</dt><dd>${esc(m.desc)}</dd>`).join("");
+  wireSuggest();
 
   async function load() {
     const url = csvUrl(SHEET_URL);
@@ -386,16 +588,10 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
         if (/^\s*</.test(text)) throw new Error("the sheet isn't shared publicly");
         rows = parseCSV(text);
         if (!rows.length) throw new Error("the sheet is empty");
-      } catch (e) {
-        loadError = "Couldn't read the Google Sheet (" + e.message + ").";
-        console.warn(loadError);
-      }
+      } catch (e) { loadError = "Couldn't read the Google Sheet (" + e.message + ")."; console.warn(loadError); }
     }
-    if (!rows.length) {
-      usingSamples = true;
-      rows = parseCSV(document.getElementById("sample-data").textContent.trim());
-    }
-    PEOPLE = build(rows);
+    if (!rows.length) { usingSamples = true; rows = parseCSV(document.getElementById("sample-data").textContent.trim()); }
+    build(rows);
     route();
   }
   window.addEventListener("hashchange", route);
