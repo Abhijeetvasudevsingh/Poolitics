@@ -90,6 +90,7 @@ def main():
     today = date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
+    open(os.path.join(ROOT, "sitemap.txt"), "w").write("\n".join(urls) + "\n")
     print(f"Built {len(index_items)} politician pages")
 
 if __name__ == "__main__":
