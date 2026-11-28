@@ -51,6 +51,9 @@ def page(title, desc, path, body):
 def main():
     raw = urllib.request.urlopen(SHEET, timeout=60).read().decode("utf-8")
     rows = [r for r in csv.DictReader(io.StringIO(raw)) if (r.get("politician") or "").strip()]
+    if raw.lstrip().startswith("<") or len(rows) < 2:
+        raise SystemExit("Sheet returned no usable rows; keeping the existing pages and snapshot.")
+    open(os.path.join(ROOT, "data.csv"), "w").write(raw)
     people = OrderedDict()
     for r in rows:
         people.setdefault(r["politician"].strip(), []).append(r)

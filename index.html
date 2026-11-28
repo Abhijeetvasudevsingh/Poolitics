@@ -594,7 +594,12 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
   async function load() {
     const url = csvUrl(SHEET_URL);
     let rows = [];
-    if (url) {
+    // Read the snapshot the site publishes (refreshed hourly from the sheet); fall back to the live sheet.
+    try {
+      const snap = await fetch("/data.csv?v=" + Math.floor(Date.now() / 600000));
+      if (snap.ok) { const t = await snap.text(); if (!/^\s*</.test(t)) rows = parseCSV(t); }
+    } catch (e) { console.warn("No snapshot, reading the sheet directly."); }
+    if (!rows.length && url) {
       try {
         const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
