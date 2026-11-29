@@ -103,7 +103,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
   .pcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; transition: transform .12s, border-color .12s; }
   .pcard:hover { transform: translateY(-3px); border-color: var(--poo); }
-  .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; color: var(--dark); background: var(--poo) !important; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; flex-shrink: 0; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 20%; color: var(--dark); background: var(--poo) !important; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; flex-shrink: 0; }
   .avatar.big { width: 112px; height: 112px; font-size: 2.1rem; }
   .pname { font-weight: 800; }
   .pmeta { color: var(--ink2); font-size: .88rem; }
@@ -318,11 +318,12 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
       const name = r.politician || r.name;
       if (!name) return;
       const key = slug(name);
-      if (!map.has(key)) map.set(key, { name, slug: key, party: "", role: "", photo: "", clips: [] });
+      if (!map.has(key)) map.set(key, { name, slug: key, party: "", role: "", photo: "", credit: "", clips: [] });
       const p = map.get(key);
       p.party = p.party || r.party || "";
       p.role = p.role || r.role || "";
       p.photo = p.photo || safeUrl(r.photo_url || r.photo);
+      p.credit = p.credit || r.photo_credit || "";
       p.clips.push({
         person: p,
         tag: r.tag || "Untagged",
@@ -518,7 +519,7 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
       <section class="pagehead">
         ${avatar(p, true)}
         <div><h1>${esc(p.name)}</h1><div class="pmeta">${esc([p.party, p.role].filter(Boolean).join(" · "))}</div>
-        <span class="flipcount">${entries.length} U-turn${entries.length === 1 ? "" : "s"} on record</span></div>
+        <span class="flipcount">${entries.length} U-turn${entries.length === 1 ? "" : "s"} on record</span>${p.credit && p.photo ? `<div class="pmeta" style="font-size:.75rem;opacity:.7;margin-top:6px">Photo: ${esc(p.credit)}</div>` : ""}</div>
       </section>
       <div class="tags">
         ${tags.length > 1 ? `<a class="tagpill ${activeTag ? "dim" : "active"}" href="#/p/${p.slug}" style="background:#fff">All <span class="count">${entries.length}</span></a>` : ""}

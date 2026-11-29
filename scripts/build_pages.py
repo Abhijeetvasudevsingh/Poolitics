@@ -5,6 +5,7 @@ from collections import OrderedDict
 from datetime import date
 
 SHEET = "https://docs.google.com/spreadsheets/d/1c6FUFDYOV6vQJ1mKlvjKr6GXT9YCwy2YHWkzIFEukRA/gviz/tq?tqx=out:csv"
+PHOTOS = SHEET + "&sheet=Photos"
 SITE = "https://thepoolitics.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EYES = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 46"><circle cx="16" cy="30" r="13" fill="#e6a861"/>'
@@ -53,7 +54,25 @@ def main():
     rows = [r for r in csv.DictReader(io.StringIO(raw)) if (r.get("politician") or "").strip()]
     if raw.lstrip().startswith("<") or len(rows) < 2:
         raise SystemExit("Sheet returned no usable rows; keeping the existing pages and snapshot.")
-    open(os.path.join(ROOT, "data.csv"), "w").write(raw)
+    # Merge the Photos tab (one row per politician) into every Live row.
+    photos = {}
+    try:
+        praw = urllib.request.urlopen(PHOTOS, timeout=60).read().decode("utf-8")
+        for pr in csv.DictReader(io.StringIO(praw)):
+            n = (pr.get("politician") or "").strip()
+            if n and (pr.get("photo_url") or "").startswith("https://"):
+                credit = ", ".join(x for x in [(pr.get("credit") or "").strip(), (pr.get("license") or "").strip()] if x)
+                photos[n] = (pr["photo_url"].strip(), credit)
+    except Exception as ex:
+        print("Photos tab not read:", ex)
+    fields = list(rows[0].keys())
+    if "photo_credit" not in fields: fields.append("photo_credit")
+    for r in rows:
+        ph = photos.get(r["politician"].strip())
+        if ph: r["photo_url"], r["photo_credit"] = ph
+        else: r.setdefault("photo_credit", "")
+    buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=fields, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
+    open(os.path.join(ROOT, "data.csv"), "w").write(buf.getvalue())
     people = OrderedDict()
     for r in rows:
         people.setdefault(r["politician"].strip(), []).append(r)
@@ -78,7 +97,10 @@ def main():
         n = len(blocks)
         title = f"{name} U-turns and flip-flops, with sources | Poolitics"
         desc = f"{n} documented U-turn{'s' if n != 1 else ''} by {name} ({party}, {role}): what they said then and now, side by side, with sources."
-        body = (f'<h1>{e(name)}</h1><p class="meta">{e(party)} · {e(role)} · {n} U-turn{"s" if n != 1 else ""} on record</p>'
+        photo, credit = rs[0].get("photo_url", ""), rs[0].get("photo_credit", "")
+        img = (f'<img src="{e(photo)}" alt="Official portrait of {e(name)}" width="112" height="112" style="width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 20%;float:left;margin:28px 18px 8px 0">' if photo else "")
+        cred = f'<p class="when" style="clear:both">Photo: {e(credit)}</p>' if photo and credit else '<div style="clear:both"></div>'
+        body = (img + f'<h1>{e(name)}</h1><p class="meta">{e(party)} · {e(role)} · {n} U-turn{"s" if n != 1 else ""} on record</p>' + cred +
                 f'<a class="cta" href="/#/p/{s}">Open the interactive profile</a>' + "".join(blocks))
         os.makedirs(os.path.join(ROOT, "p", s), exist_ok=True)
         open(os.path.join(ROOT, "p", s, "index.html"), "w").write(page(title, desc, f"/p/{s}/", body))
