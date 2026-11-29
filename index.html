@@ -50,7 +50,7 @@
   .btn.yellow { background: var(--poo); color: var(--dark); }
 
   .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
-  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 44px; gap: 32px; } }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0,1fr); padding-top: 40px; padding-bottom: 44px; gap: 32px; } }
   .eyebrow { display: inline-block; color: var(--poo); font-weight: 800; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
   .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); line-height: 1.02; margin: 12px 0 16px; font-weight: 900; letter-spacing: -0.035em; }
   .hero h1 .hl { color: var(--poo); }
@@ -62,7 +62,9 @@
   .quick a { color: var(--ink); font-weight: 700; margin-right: 10px; text-decoration-color: var(--poo); text-underline-offset: 3px; }
 
   .fcard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,.2); }
-  .fhead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .hero .wrap > * { min-width: 0; }
+  .fhead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  @media (max-width: 480px) { .fhead .tagpill { margin-left: 0; white-space: normal; } .hero h1 { font-size: 2.2rem; } .wrap { padding-left: 16px; padding-right: 16px; } }
   .fhead .who { font-weight: 800; font-size: 1.1rem; }
   .fhead .tagpill { margin-left: auto; }
   .quote { border-radius: 12px; padding: 14px 16px; position: relative; }
@@ -75,7 +77,10 @@
   .quote p { margin: 6px 0 0; }
   .vs { position: absolute; left: 50%; top: 11px; transform: translate(-50%, -50%); background: var(--bg); border: 1px solid var(--line); color: var(--ink2); border-radius: 999px; font-weight: 800; padding: 1px 10px; z-index: 2; font-size: .75rem; letter-spacing: .08em; }
   .fmeta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: .9rem; color: var(--ink2); gap: 10px; flex-wrap: wrap; }
-  .dots { display: flex; gap: 6px; }
+  .dots { display: flex; gap: 6px; flex-wrap: wrap; max-width: 100%; }
+  .pager { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink2); }
+  .pager button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+  .pager button:hover { border-color: var(--poo); }
   .dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; background: var(--line); padding: 0; cursor: pointer; }
   .dots button.on { background: var(--poo); }
   .fade { animation: fade .45s ease; }
@@ -460,9 +465,9 @@ Donald Trump,Republican,45th and 47th U.S. President,,Contradicted own statement
           ${g.length > 1 ? `<div class="vswrap" style="position:relative;height:0"><span class="vs">VS</span></div>
           <div class="quote now"><div class="lbl"><span>Now</span><span>${yearOf(b.date, b.rawDate)}</span></div><p>${esc(b.summary)}</p></div>` : ""}
           <div class="fmeta"><a href="#/p/${p.slug}/${encodeURIComponent(a.tag)}"><b>See the clips →</b></a>
-            <div class="dots">${list.length > 1 ? list.map((_, i) => `<button aria-label="Show example ${i + 1}" class="${i === heroIndex % list.length ? "on" : ""}" data-i="${i}"></button>`).join("") : ""}</div></div>
+            ${list.length > 1 ? `<div class="pager"><button data-d="-1" aria-label="Previous example">‹</button><span>${heroIndex % list.length + 1} of ${list.length}</span><button data-d="1" aria-label="Next example">›</button></div>` : ""}</div>
         </div>`;
-      box.querySelectorAll(".dots button").forEach(btn => btn.addEventListener("click", () => { heroIndex = +btn.dataset.i; draw(); restart(); }));
+      box.querySelectorAll(".pager button").forEach(btn => btn.addEventListener("click", () => { heroIndex = (heroIndex + +btn.dataset.d + list.length) % list.length; draw(); restart(); }));
     };
     const restart = () => { clearInterval(heroTimer); if (list.length > 1) heroTimer = setInterval(() => { heroIndex++; draw(); }, 6000); };
     draw(); restart();
