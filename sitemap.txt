@@ -1,5 +1,6 @@
 https://thepoolitics.com/
 https://thepoolitics.com/politicians/
+https://thepoolitics.com/p/greg-abbott/
 https://thepoolitics.com/p/tammy-baldwin/
 https://thepoolitics.com/p/joe-biden/
 https://thepoolitics.com/p/michael-bloomberg/
@@ -15,6 +16,8 @@ https://thepoolitics.com/p/tony-evers/
 https://thepoolitics.com/p/john-fetterman/
 https://thepoolitics.com/p/tulsi-gabbard/
 https://thepoolitics.com/p/lindsey-graham/
+https://thepoolitics.com/p/chuck-grassley/
+https://thepoolitics.com/p/marjorie-taylor-greene/
 https://thepoolitics.com/p/nikki-haley/
 https://thepoolitics.com/p/kamala-harris/
 https://thepoolitics.com/p/josh-hawley/
@@ -25,9 +28,11 @@ https://thepoolitics.com/p/ron-johnson/
 https://thepoolitics.com/p/mike-lee/
 https://thepoolitics.com/p/nancy-mace/
 https://thepoolitics.com/p/zohran-mamdani/
+https://thepoolitics.com/p/joe-manchin/
 https://thepoolitics.com/p/kevin-mccarthy/
 https://thepoolitics.com/p/mitch-mcconnell/
 https://thepoolitics.com/p/bob-menendez/
+https://thepoolitics.com/p/lisa-murkowski/
 https://thepoolitics.com/p/gavin-newsom/
 https://thepoolitics.com/p/kristi-noem/
 https://thepoolitics.com/p/barack-obama/
@@ -40,9 +45,12 @@ https://thepoolitics.com/p/harry-reid/
 https://thepoolitics.com/p/mitt-romney/
 https://thepoolitics.com/p/marco-rubio/
 https://thepoolitics.com/p/tim-ryan/
+https://thepoolitics.com/p/paul-ryan/
 https://thepoolitics.com/p/bernie-sanders/
+https://thepoolitics.com/p/debbie-wasserman-schultz/
 https://thepoolitics.com/p/chuck-schumer/
 https://thepoolitics.com/p/rick-scott/
+https://thepoolitics.com/p/tim-scott/
 https://thepoolitics.com/p/josh-shapiro/
 https://thepoolitics.com/p/john-thune/
 https://thepoolitics.com/p/thom-tillis/
@@ -51,4 +59,5 @@ https://thepoolitics.com/p/jd-vance/
 https://thepoolitics.com/p/scott-walker/
 https://thepoolitics.com/p/tim-walz/
 https://thepoolitics.com/p/elizabeth-warren/
+https://thepoolitics.com/p/gretchen-whitmer/
 https://thepoolitics.com/p/glenn-youngkin/

@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://thepoolitics.com/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/politicians/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://thepoolitics.com/p/greg-abbott/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/tammy-baldwin/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/joe-biden/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/michael-bloomberg/</loc><lastmod>2026-12-10</lastmod></url>
@@ -17,6 +18,8 @@
   <url><loc>https://thepoolitics.com/p/john-fetterman/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/tulsi-gabbard/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/lindsey-graham/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://thepoolitics.com/p/chuck-grassley/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://thepoolitics.com/p/marjorie-taylor-greene/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/nikki-haley/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/kamala-harris/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/josh-hawley/</loc><lastmod>2026-12-10</lastmod></url>
@@ -27,9 +30,11 @@
   <url><loc>https://thepoolitics.com/p/mike-lee/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/nancy-mace/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/zohran-mamdani/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://thepoolitics.com/p/joe-manchin/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/kevin-mccarthy/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/mitch-mcconnell/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/bob-menendez/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://thepoolitics.com/p/lisa-murkowski/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/gavin-newsom/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/kristi-noem/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/barack-obama/</loc><lastmod>2026-12-10</lastmod></url>
@@ -42,9 +47,12 @@
   <url><loc>https://thepoolitics.com/p/mitt-romney/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/marco-rubio/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/tim-ryan/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://thepoolitics.com/p/paul-ryan/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/bernie-sanders/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://thepoolitics.com/p/debbie-wasserman-schultz/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/chuck-schumer/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/rick-scott/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://thepoolitics.com/p/tim-scott/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/josh-shapiro/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/john-thune/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/thom-tillis/</loc><lastmod>2026-12-10</lastmod></url>
@@ -53,5 +61,6 @@
   <url><loc>https://thepoolitics.com/p/scott-walker/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/tim-walz/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/elizabeth-warren/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://thepoolitics.com/p/gretchen-whitmer/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://thepoolitics.com/p/glenn-youngkin/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>
