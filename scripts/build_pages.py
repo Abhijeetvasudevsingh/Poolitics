@@ -33,9 +33,19 @@ def pdate(s):
     if m: return date(int(m[1]), int(m[2]), int(m[3]))
     m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
     if m: return date(int(m[3]), int(m[1]), int(m[2]))
+    # Partial dates ("YYYY-MM" or "YYYY") when the exact day isn't confirmed.
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})", s)
+    if m: return date(int(m[1]), int(m[2]), 1)
+    m = re.fullmatch(r"(\d{4})", s)
+    if m: return date(int(m[1]), 1, 1)
     return None
 
-def fmt(d, raw): return d.strftime("%b %-d, %Y") if d else html.escape(raw)
+def fmt(d, raw):
+    if not d: return html.escape(raw)
+    raw = (raw or "").strip()
+    if re.fullmatch(r"\d{4}", raw): return d.strftime("%Y")
+    if re.fullmatch(r"\d{4}-\d{1,2}", raw): return d.strftime("%b %Y")
+    return d.strftime("%b %-d, %Y")
 e = lambda s: html.escape(s or "", quote=True)
 
 def page(title, desc, path, body):
